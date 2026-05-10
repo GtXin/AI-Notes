@@ -25,6 +25,15 @@
     <ul>
       <li>Read <code>README.md</code> before starting work.</li>
       <li>Use this file as the shared operating guide for all agents.</li>
+      <li>
+        Do not add new documents or folders unless the user explicitly asks
+        for them or approves the proposed addition first.
+      </li>
+      <li>
+        Log major activities in <code>Framework/activity-log.html</code>,
+        especially changes to structure, guidance, plans, source organization,
+        or note systems.
+      </li>
       <li>Keep source material and authored notes separate.</li>
       <li>Favor practical application over generic summaries.</li>
       <li>Preserve traceability from notes back to original sources.</li>
@@ -103,6 +112,60 @@
       <li>
         Avoid unsupported claims. If a claim is an inference, label it as an
         inference.
+      </li>
+    </ul>
+
+    <h2>Knowledge Node Schema</h2>
+    <p>
+      When an agent creates or revises a knowledge-tree node, each major node
+      should follow this explanation schema unless the user requests a
+      different format.
+    </p>
+    <ul>
+      <li>
+        <strong>What is it?</strong> Define the node in plain language.
+      </li>
+      <li>
+        <strong>How does it work?</strong> Explain the mechanism, workflow, or
+        operating logic behind the node.
+      </li>
+      <li>
+        <strong>Why is it needed?</strong> Explain why the node matters to the
+        AI knowledge base and to medical device AI work.
+      </li>
+      <li>
+        <strong>Metaphor version to explain to kids.</strong> Use a simple
+        metaphor that makes the concept understandable without technical
+        background.
+      </li>
+      <li>
+        <strong>Example.</strong> Give one concrete use case, workflow, or
+        scenario that shows the node in practice.
+      </li>
+      <li>
+        <strong>Subnodes.</strong> List the child topics that belong under the
+        node.
+      </li>
+    </ul>
+
+    <h2>Visual Style Guidance</h2>
+    <ul>
+      <li>
+        Before inventing a visual style for HTML notes, reference established
+        documentation and knowledge-base patterns: clear hierarchy, readable
+        typography, restrained color, outline navigation, and predictable
+        collapsible sections.
+      </li>
+      <li>
+        Prefer classic documentation layouts over decorative designs. Major
+        node titles should be visually prominent, while explanatory fields
+        such as what, how, why, metaphor, and examples should be smaller and
+        easy to scan.
+      </li>
+      <li>
+        For hierarchical knowledge trees, use recursive toggles so major nodes
+        and subnodes can both fold and unfold. Keep lower-level node typography
+        smaller than major node typography.
       </li>
     </ul>
 

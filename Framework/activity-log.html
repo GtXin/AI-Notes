@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>AI-Notes Activity Log</title>
+  </head>
+  <body>
+    <h1>AI-Notes Activity Log</h1>
+
+    <p>
+      This file records major repository activities, structural changes, and
+      knowledge-base decisions. Agents should update this log after meaningful
+      changes to structure, guidance, plans, source organization, or note
+      systems.
+    </p>
+
+    <h2>2026-05-10</h2>
+    <ul>
+      <li>
+        Expanded the root <code>README.md</code> to describe the repository as
+        a study-note and knowledge-base system for AI, medical device algorithm
+        development, applied AI workflows, and medical device business systems.
+      </li>
+      <li>
+        Established the main folder model:
+        <code>Source/</code>, <code>Notes-OpenAI/</code>,
+        <code>Notes-Anthropic/</code>, <code>Notes-Harmonized/</code>,
+        <code>Framework/</code>, and <code>Assets/</code>.
+      </li>
+      <li>
+        Added <code>AGENTS.md</code> as the Codex entry point and
+        <code>CLAUDE.md</code> as the Claude Code entry point.
+      </li>
+      <li>
+        Created <code>Framework/agent-guidance.html</code> as the shared source
+        of truth for agent behavior, repository workflow, folder rules, note
+        standards, harmonization process, and quality expectations.
+      </li>
+      <li>
+        Created <code>Framework/plan.html</code> to manage roadmap, milestones,
+        and active priorities separately from agent behavior guidance.
+      </li>
+      <li>
+        Added a rule to <code>Framework/agent-guidance.html</code> that agents
+        must not create new documents or folders unless the user explicitly
+        asks for them or approves the proposed addition first.
+      </li>
+      <li>
+        Compared the OpenAI and Anthropic knowledge-tree source files and
+        created a consolidated knowledge tree at
+        <code>Source/KnowledgeTreeStructure/kb_consolidated_20260510.md</code>.
+      </li>
+      <li>
+        Created <code>Source/</code> subfolders matching the top-level nodes of
+        the consolidated knowledge tree, numbered from
+        <code>00-Core-Position</code> through
+        <code>12-Final-Integration</code>.
+      </li>
+      <li>
+        Removed subfolders under <code>Notes-OpenAI/</code>,
+        <code>Notes-Anthropic/</code>, and <code>Notes-Harmonized/</code> so
+        the note structures can be designed later.
+      </li>
+      <li>
+        Created <code>Notes-OpenAI/knowledge-tree-proposal.html</code> as the
+        Codex-authored proposed knowledge tree, with overview and relevance
+        sections for each top-level node.
+      </li>
+      <li>
+        Expanded <code>Notes-OpenAI/knowledge-tree-proposal.html</code> with
+        detailed subnodes for each top-level knowledge-tree section.
+      </li>
+      <li>
+        Improved <code>Notes-OpenAI/knowledge-tree-proposal.html</code> with
+        visual styling and a knowledge tree map for easier browser preview.
+      </li>
+      <li>
+        Added a native HTML foldable tree outline to
+        <code>Notes-OpenAI/knowledge-tree-proposal.html</code> using
+        <code>details</code> and <code>summary</code> elements.
+      </li>
+      <li>
+        Added the required knowledge-node explanation schema to
+        <code>Framework/agent-guidance.html</code> and applied it to
+        <code>Notes-OpenAI/knowledge-tree-proposal.html</code>.
+      </li>
+      <li>
+        Consolidated <code>Notes-OpenAI/knowledge-tree-proposal.html</code>
+        into one foldable tree where each top-level node contains what, how,
+        why, kid-friendly metaphor, example, and subnode toggles.
+      </li>
+      <li>
+        Revised <code>Notes-OpenAI/knowledge-tree-proposal.html</code> so only
+        major nodes are toggles, subnodes are listed plainly, major node fonts
+        are larger, and information fields are smaller. Added visual style
+        guidance to <code>Framework/agent-guidance.html</code>.
+      </li>
+      <li>
+        Updated <code>Notes-OpenAI/knowledge-tree-proposal.html</code> so the
+        knowledge tree is recursive: major nodes and subnodes both fold and
+        unfold, with smaller typography for subnodes.
+      </li>
+      <li>
+        Removed visible <code>Subnodes</code> labels from
+        <code>Notes-OpenAI/knowledge-tree-proposal.html</code> because the
+        numbering system already communicates hierarchy.
+      </li>
+    </ul>
+  </body>
+</html>

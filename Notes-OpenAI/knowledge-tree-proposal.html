@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Proposed AI Knowledge Tree</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17202a;
+        --muted: #5b6776;
+        --line: #d8dee8;
+        --surface: #ffffff;
+        --band: #f5f7fb;
+        --accent: #176b87;
+        --accent-soft: #e7f4f8;
+        --domain: #7a4d00;
+        --domain-soft: #fff4dc;
+        --system: #345c2c;
+        --system-soft: #edf7ea;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #f8fafc;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.55;
+      }
+
+      body > * {
+        max-width: 1120px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      h1 {
+        max-width: none;
+        margin: 0 0 28px;
+        padding: 40px max(24px, calc((100vw - 1120px) / 2)) 34px;
+        color: #ffffff;
+        background: #12343f;
+        font-size: 38px;
+        font-weight: 700;
+      }
+
+      body > p {
+        margin-top: 0;
+        margin-bottom: 24px;
+        padding: 0 24px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      h2 {
+        margin-top: 38px;
+        margin-bottom: 14px;
+        padding: 18px 22px;
+        border-left: 6px solid var(--accent);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 1px 4px rgba(18, 52, 63, 0.08);
+        font-size: 24px;
+      }
+
+      h3 {
+        margin-top: 24px;
+        margin-bottom: 8px;
+        padding: 0 24px;
+        color: var(--accent);
+        font-size: 19px;
+      }
+
+      h4 {
+        margin: 14px auto 4px;
+        padding: 0 16px;
+        max-width: 1072px;
+        border: 0;
+        background: transparent;
+        color: #344658;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0;
+      }
+
+      ul,
+      ol {
+        max-width: 1072px;
+        margin-top: 8px;
+        margin-bottom: 18px;
+        padding: 14px 24px 14px 42px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      li {
+        margin: 5px 0;
+      }
+
+      code {
+        padding: 2px 5px;
+        border-radius: 4px;
+        background: #eef2f7;
+      }
+
+      .tree-map {
+        max-width: 1120px;
+        margin: 28px auto 36px;
+        padding: 0 24px;
+      }
+
+      .tree-map h2 {
+        margin-top: 0;
+      }
+
+      .tree-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .node-card {
+        min-height: 112px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 1px 4px rgba(18, 52, 63, 0.06);
+      }
+
+      .node-card strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #12343f;
+      }
+
+      .node-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .node-card.domain {
+        border-color: #f0d49b;
+        background: var(--domain-soft);
+      }
+
+      .node-card.domain strong {
+        color: var(--domain);
+      }
+
+      .node-card.system {
+        border-color: #cce2c4;
+        background: var(--system-soft);
+      }
+
+      .node-card.system strong {
+        color: var(--system);
+      }
+
+      .toggle-tree {
+        max-width: 1120px;
+        margin: 0 auto 36px;
+        padding: 0 24px;
+      }
+
+      details {
+        max-width: 1072px;
+        margin: 12px auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: none;
+      }
+
+      summary {
+        cursor: pointer;
+        padding: 18px 20px;
+        color: #12343f;
+        font-size: 21px;
+        font-weight: 700;
+      }
+
+      summary:hover {
+        background: var(--accent-soft);
+      }
+
+      details p {
+        margin: 0 auto 10px;
+        padding: 0 16px;
+        max-width: 1072px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .subnode-list {
+        margin: 6px 16px 18px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-size: 14px;
+        list-style: none;
+      }
+
+      .subnode-list > li {
+        margin: 8px 0;
+      }
+
+      .subnode-list details {
+        margin: 0;
+        border-color: #e3e8f0;
+        background: #fbfcfe;
+      }
+
+      .subnode-list summary {
+        padding: 10px 14px;
+        color: #344658;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .subnode-list ul {
+        margin: 4px 0 10px;
+        padding: 6px 18px 10px 34px;
+        border: 0;
+        background: transparent;
+        list-style: disc;
+      }
+
+      @media (max-width: 720px) {
+        h1 {
+          padding: 30px 20px 28px;
+          font-size: 30px;
+        }
+
+        body > p,
+        h3,
+        .tree-map,
+        .toggle-tree {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        h2 {
+          margin-left: 16px;
+          margin-right: 16px;
+        }
+
+        h4,
+        ul,
+        ol {
+          margin-left: 16px;
+          margin-right: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Proposed AI Knowledge Tree</h1>
+
+    <p>
+      This note proposes the working knowledge tree for the AI-Notes knowledge
+      base. It is based on the consolidated source tree in
+      <code>Source/KnowledgeTreeStructure/kb_consolidated_20260510.md</code>.
+      The goal is to organize learning around AI, optics, medical devices,
+      regulated systems, and medical device business workflows.
+    </p>
+
+    <section class="tree-map" aria-labelledby="tree-map-title">
+      <h2 id="tree-map-title">Knowledge Tree Map</h2>
+      <div class="tree-grid">
+        <div class="node-card system">
+          <strong>0. Core Position</strong>
+          <span>Strategic center for AI x optics x medical devices.</span>
+        </div>
+        <div class="node-card">
+          <strong>1. AI Theory and Scientific Foundation</strong>
+          <span>Conceptual base for understanding models and vision systems.</span>
+        </div>
+        <div class="node-card">
+          <strong>2. AI Engineering and Systems</strong>
+          <span>Model, agent, software, and medical system implementation.</span>
+        </div>
+        <div class="node-card">
+          <strong>3. Infrastructure and Compute</strong>
+          <span>Compute, deployment, edge constraints, and regulated infrastructure.</span>
+        </div>
+        <div class="node-card">
+          <strong>4. Foundation AI Products and Platforms</strong>
+          <span>Frontier platforms, capabilities, limits, and evaluation questions.</span>
+        </div>
+        <div class="node-card domain">
+          <strong>5. Medical Device AI Applications</strong>
+          <span>Ophthalmic AI, clinical workflows, scientific instruments.</span>
+        </div>
+        <div class="node-card domain">
+          <strong>6. Domain-Specific Business Systems</strong>
+          <span>AI QMS, supply chain, regulatory operations, and evidence planning.</span>
+        </div>
+        <div class="node-card">
+          <strong>7. Companies and Ecosystem</strong>
+          <span>AI labs, medtech companies, infrastructure, regulators, buyers.</span>
+        </div>
+        <div class="node-card domain">
+          <strong>8. Business Strategy</strong>
+          <span>Revenue models, moats, positioning, and Eyegorithm thesis.</span>
+        </div>
+        <div class="node-card domain">
+          <strong>9. Lifecycle and Operations</strong>
+          <span>AI, medical device, regulated AI, and company lifecycles.</span>
+        </div>
+        <div class="node-card system">
+          <strong>10. Market and Positioning</strong>
+          <span>Market logic, future AI job readiness, and portfolio signals.</span>
+        </div>
+        <div class="node-card system">
+          <strong>11. Knowledge Base Production Workflow</strong>
+          <span>Source, agent notes, comparison, and harmonization workflow.</span>
+        </div>
+        <div class="node-card system">
+          <strong>12. Final Integration</strong>
+          <span>AI-native medical and scientific systems as the final direction.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="toggle-tree" aria-labelledby="toggle-tree-title">
+      <h2 id="toggle-tree-title">Unified Foldable Knowledge Tree</h2>
+
+      <details open>
+        <summary>0. Core Position</summary>
+        <h4>What is it?</h4>
+        <p>The strategic center of the KB: the main question, target identity, and direction for AI x optics x medical devices x regulated systems.</p>
+        <h4>How does it work?</h4>
+        <p>It acts as the filter for what belongs in the KB. Each topic should connect back to the core position or explain why it supports it.</p>
+        <h4>Why is it needed?</h4>
+        <p>It prevents the KB from becoming a generic AI notebook and keeps it focused on practical positioning for medical device AI work.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the compass for a trip. Many roads are interesting, but the compass tells you which direction you are trying to go.</p>
+        <h4>Example</h4>
+        <p>Use this node to decide whether a new topic, such as AI supply chain risk, belongs in the KB because it supports AI-enabled medical device business execution.</p>
+        <ul class="subnode-list">
+          <li><details><summary>0.1 Core Question</summary><ul><li>How does the AI ecosystem work, and how can it support Eyegorithm's position in AI-native medical and scientific systems?</li></ul></details></li>
+          <li><details><summary>0.2 Target Position</summary><ul><li>AI x optics x medical devices x regulated systems.</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>1. AI Theory and Scientific Foundation</summary>
+        <h4>What is it?</h4>
+        <p>The science layer behind AI: intelligence, cognition, mathematics, model behavior, vision, optics, and imaging.</p>
+        <h4>How does it work?</h4>
+        <p>It explains the concepts that make AI systems possible and connects them to how humans and instruments perceive, measure, and interpret the world.</p>
+        <h4>Why is it needed?</h4>
+        <p>Medical device AI needs technical judgment. This foundation helps evaluate whether a model, metric, or algorithmic claim makes sense.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the science book and toolbox behind a robot's brain and eyes.</p>
+        <h4>Example</h4>
+        <p>Understanding vision-language models helps judge whether an AI system can safely interpret ophthalmic images and explain findings.</p>
+        <ul class="subnode-list">
+          <li><details><summary>1.1 Intelligence and Cognition</summary><ul><li>Prediction</li><li>Reasoning</li><li>Planning</li><li>Learning</li><li>Memory</li><li>Agency</li><li>Human perception</li><li>Human attention</li><li>Decision-making under uncertainty</li><li>Human-AI collaboration</li></ul></details></li>
+          <li><details><summary>1.2 Mathematics of AI</summary><ul><li>Linear algebra</li><li>Matrix operations</li><li>Probability</li><li>Bayesian reasoning</li><li>Optimization</li><li>Information theory</li><li>Statistics</li><li>Experimental design</li></ul></details></li>
+          <li><details><summary>1.3 Model Science</summary><ul><li>Neural networks</li><li>Transformers</li><li>Attention mechanisms</li><li>Representation learning</li><li>Embeddings</li><li>Scaling laws</li><li>Reasoning models</li><li>Multimodal models</li><li>Vision-language models</li></ul></details></li>
+          <li><details><summary>1.4 Vision, Optics, and Imaging Science</summary><ul><li>Human vision science</li><li>Computational imaging</li><li>Wavefront sensing</li><li>Aberrometry</li><li>Retinal imaging physics</li><li>Fundus imaging</li><li>Optical coherence tomography</li><li>AI for image reconstruction</li><li>AI for image enhancement</li><li>AI for optical measurement interpretation</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>2. AI Engineering and Systems</summary>
+        <h4>What is it?</h4>
+        <p>The engineering layer for turning AI ideas into working models, agents, software systems, and medical or scientific applications.</p>
+        <h4>How does it work?</h4>
+        <p>It connects data, models, tools, APIs, retrieval, monitoring, and human review into deployable workflows.</p>
+        <h4>Why is it needed?</h4>
+        <p>A useful AI KB must support implementation, not only theory. This section explains how to build and operate AI systems.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the workshop where ideas become machines that can actually do useful jobs.</p>
+        <h4>Example</h4>
+        <p>An AI regulatory assistant needs retrieval, tool use, audit trails, monitoring, and human approval before it can be useful in a QMS.</p>
+        <ul class="subnode-list">
+          <li><details><summary>2.1 Model Engineering</summary><ul><li>Data pipelines</li><li>Pretraining</li><li>Fine-tuning</li><li>Domain adaptation</li><li>RLHF and RLAIF</li><li>Inference</li><li>Evaluation</li><li>Safety and alignment</li><li>Domain-specific metrics</li></ul></details></li>
+          <li><details><summary>2.2 Agent Engineering</summary><ul><li>Tool use</li><li>Function calling</li><li>Planning</li><li>Task decomposition</li><li>Memory</li><li>Retrieval-augmented generation</li><li>Multi-agent workflows</li><li>Workflow automation</li><li>Human review loops</li></ul></details></li>
+          <li><details><summary>2.3 Software Systems</summary><ul><li>APIs and SDKs</li><li>Cloud services</li><li>Databases</li><li>Vector databases</li><li>Orchestration</li><li>Monitoring</li><li>Observability</li><li>Security and access control</li></ul></details></li>
+          <li><details><summary>2.4 Scientific and Medical Software</summary><ul><li>Python for AI and analysis</li><li>C++ for real-time and device systems</li><li>Medical image pipelines</li><li>DICOM</li><li>Embedded systems</li><li>Edge AI</li><li>Device drivers</li><li>Firmware integration</li><li>Real-time inference on clinical hardware</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>3. Infrastructure and Compute</summary>
+        <h4>What is it?</h4>
+        <p>The hardware, cloud, edge, and deployment environment that makes AI systems run.</p>
+        <h4>How does it work?</h4>
+        <p>Models run on compute resources such as GPUs, cloud platforms, local servers, or embedded hardware, each with cost, speed, privacy, and reliability tradeoffs.</p>
+        <h4>Why is it needed?</h4>
+        <p>Medical device AI depends on latency, cost, thermal limits, security, deployment location, and regulated infrastructure choices.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the power plant, roads, and engine that let the AI car move.</p>
+        <h4>Example</h4>
+        <p>A real-time ophthalmic instrument may need edge inference because sending every image to the cloud could be too slow or too sensitive.</p>
+        <ul class="subnode-list">
+          <li><details><summary>3.1 Compute Stack</summary><ul><li>GPUs</li><li>TPUs</li><li>AI accelerators</li><li>Memory bandwidth</li><li>Networking</li><li>Storage</li><li>Distributed training</li><li>Inference bottlenecks</li></ul></details></li>
+          <li><details><summary>3.2 Infrastructure Ecosystem</summary><ul><li>NVIDIA and CUDA</li><li>AI data centers</li><li>AI factory concept</li><li>Developer ecosystems</li><li>AMD</li><li>Broadcom</li><li>TSMC</li><li>Cloud providers</li></ul></details></li>
+          <li><details><summary>3.3 Deployment Environments</summary><ul><li>Cloud deployment</li><li>On-prem deployment</li><li>Hybrid deployment</li><li>Model hosting</li><li>Inference platforms</li><li>Enterprise deployment</li><li>Regulated-environment deployment</li></ul></details></li>
+          <li><details><summary>3.4 Physical and Edge Constraints</summary><ul><li>Edge AI for medical devices</li><li>Real-time processing constraints</li><li>Latency</li><li>Energy</li><li>Thermal limits</li><li>Cooling</li><li>Chip supply chain</li><li>Compute cost</li><li>Instrument integration limits</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>4. Foundation AI Products and Platforms</summary>
+        <h4>What is it?</h4>
+        <p>The major AI products and platform capabilities that can be used for reasoning, coding, vision, documents, agents, and workflow support.</p>
+        <h4>How does it work?</h4>
+        <p>Different platforms expose model capabilities through interfaces, APIs, tools, enterprise controls, and evaluation methods.</p>
+        <h4>Why is it needed?</h4>
+        <p>The KB should help decide which AI platform is useful for which medical device or business workflow.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is a shelf of different smart assistants, each good at different school projects.</p>
+        <h4>Example</h4>
+        <p>One platform may be better for coding a prototype, while another may be better for long-document regulatory review.</p>
+        <ul class="subnode-list">
+          <li><details><summary>4.1 Frontier AI Products</summary><ul><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Copilot</li><li>Perplexity</li><li>Grok</li></ul></details></li>
+          <li><details><summary>4.2 Platform Capabilities</summary><ul><li>Text generation</li><li>Reasoning</li><li>Coding</li><li>Vision</li><li>Audio</li><li>Document understanding</li><li>Tool use</li><li>Agents</li><li>Evals</li><li>Enterprise deployment</li></ul></details></li>
+          <li><details><summary>4.3 Practical Evaluation Questions</summary><ul><li>What can each platform do reliably?</li><li>What fails in regulated or clinical contexts?</li><li>What needs human review?</li><li>What needs validation evidence?</li><li>What capabilities can become workflow products?</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>5. Medical Device AI Applications</summary>
+        <h4>What is it?</h4>
+        <p>The direct use of AI inside or around medical devices, ophthalmic tools, scientific instruments, and clinical workflows.</p>
+        <h4>How does it work?</h4>
+        <p>AI can interpret images, support measurements, assist clinicians, automate workflows, and help instruments make better use of data.</p>
+        <h4>Why is it needed?</h4>
+        <p>This is the main application domain where AI knowledge becomes useful for product ideas, clinical workflows, and device-level innovation.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is like giving medical tools a smart helper that can look, measure, and point out what needs attention.</p>
+        <h4>Example</h4>
+        <p>An OCT assistant could help flag image-quality problems, summarize likely findings, and route cases for human review.</p>
+        <ul class="subnode-list">
+          <li><details><summary>5.1 Ophthalmic AI</summary><ul><li>Retinal disease detection</li><li>Diabetic retinopathy</li><li>Glaucoma</li><li>Age-related macular degeneration</li><li>Refraction and vision correction</li><li>OCT interpretation</li><li>Fundus image interpretation</li><li>IOP and tonometry analysis</li><li>Surgical planning and guidance</li></ul></details></li>
+          <li><details><summary>5.2 AI-Native Medical Devices</summary><ul><li>AI-assisted sensing</li><li>AI-assisted imaging</li><li>AI-assisted diagnosis support</li><li>AI-assisted measurement</li><li>Device-integrated inference</li><li>Clinical decision support</li><li>Human-in-the-loop review</li><li>Device plus software workflows</li></ul></details></li>
+          <li><details><summary>5.3 Scientific Instrument AI</summary><ul><li>Optical instrument control</li><li>Automated measurement</li><li>Calibration</li><li>Quality control in manufacturing</li><li>Lab workflow automation</li><li>R&D data interpretation</li><li>Sensor-driven decision systems</li></ul></details></li>
+          <li><details><summary>5.4 Clinical Workflow AI</summary><ul><li>Clinical documentation</li><li>Triage support</li><li>Report generation</li><li>Patient follow-up</li><li>Clinical support workflows</li><li>Knowledge retrieval</li><li>Care team workflow automation</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Domain-Specific Business Systems</summary>
+        <h4>What is it?</h4>
+        <p>AI applied to the operating systems of a medical device business: QMS, supply chain, regulatory work, surveillance, and evidence.</p>
+        <h4>How does it work?</h4>
+        <p>AI helps organize documents, detect patterns, evaluate risks, summarize evidence, monitor suppliers, and support regulated decisions with human review.</p>
+        <h4>Why is it needed?</h4>
+        <p>Many valuable medical device AI opportunities are workflow and operations problems, not only diagnostic algorithms.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the checklist, planner, and watchtower that helps a factory make safe products the right way.</p>
+        <h4>Example</h4>
+        <p>An AI QMS assistant could summarize CAPA records, find recurring supplier problems, and prepare evidence for a quality review.</p>
+        <ul class="subnode-list">
+          <li><details><summary>6.1 AI-Assisted Quality Management Systems</summary><ul><li>Design controls</li><li>Document control</li><li>Change control</li><li>CAPA</li><li>Complaint handling</li><li>Nonconformance management</li><li>Audit preparation</li><li>Supplier quality</li><li>Training records</li><li>Management review</li><li>Risk management files</li><li>Design history file support</li></ul></details></li>
+          <li><details><summary>6.2 AI Supply Chain and Supplier Evaluation</summary><ul><li>Supplier qualification</li><li>Supplier risk scoring</li><li>Component risk monitoring</li><li>Shortage monitoring</li><li>Cost analysis</li><li>Quality signal detection</li><li>Manufacturing resilience</li><li>Traceability</li><li>Supplier corrective action support</li></ul></details></li>
+          <li><details><summary>6.3 Regulatory Operations</summary><ul><li>FDA pathway analysis</li><li>510(k) planning</li><li>De Novo planning</li><li>SaMD classification</li><li>Predetermined change control planning</li><li>EU AI Act monitoring</li><li>Standards mapping</li><li>Submission document support</li></ul></details></li>
+          <li><details><summary>6.4 Post-Market Surveillance</summary><ul><li>Complaint trend analysis</li><li>Adverse event monitoring</li><li>Field performance review</li><li>Post-market clinical follow-up</li><li>Real-world performance monitoring</li><li>Bias and subgroup performance monitoring</li><li>Model drift detection</li></ul></details></li>
+          <li><details><summary>6.5 Clinical Evidence Planning</summary><ul><li>Study design</li><li>Endpoint selection</li><li>Statistical analysis planning</li><li>Clinical validation</li><li>Sensitivity and specificity</li><li>AUC</li><li>Subgroup analysis</li><li>Evidence gap analysis</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Companies and Ecosystem</summary>
+        <h4>What is it?</h4>
+        <p>The landscape of companies, regulators, buyers, partners, platforms, and customers that shape AI and medical device markets.</p>
+        <h4>How does it work?</h4>
+        <p>AI products depend on relationships among model providers, infrastructure companies, medical device companies, regulators, providers, payers, and enterprise customers.</p>
+        <h4>Why is it needed?</h4>
+        <p>A strong KB must explain where a product or career path fits in the larger ecosystem.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the town map showing who builds the tools, who uses them, who checks the rules, and who buys them.</p>
+        <h4>Example</h4>
+        <p>A medical AI product may need model providers, cloud infrastructure, clinical buyers, FDA strategy, and possible medtech partners.</p>
+        <ul class="subnode-list">
+          <li><details><summary>7.1 AI Labs</summary><ul><li>OpenAI</li><li>Anthropic</li><li>Google DeepMind</li><li>Meta AI</li><li>xAI</li></ul></details></li>
+          <li><details><summary>7.2 Infrastructure Companies</summary><ul><li>NVIDIA</li><li>AMD</li><li>Broadcom</li><li>TSMC</li><li>Azure</li><li>AWS</li><li>Google Cloud</li></ul></details></li>
+          <li><details><summary>7.3 Medical AI and Ophthalmic Companies</summary><ul><li>Digital Diagnostics</li><li>Viz.ai</li><li>Tempus</li><li>Veracyte</li><li>Eyenuk</li><li>Notal Vision</li><li>Optos</li><li>Carl Zeiss Meditec</li><li>Topcon</li><li>Alcon</li><li>Johnson & Johnson MedTech</li><li>Haag-Streit</li></ul></details></li>
+          <li><details><summary>7.4 Ecosystem Relationships</summary><ul><li>Model providers</li><li>Compute providers</li><li>Cloud platforms</li><li>Medical device companies</li><li>Clinical providers</li><li>Payers</li><li>Regulators</li><li>Strategic acquirers</li><li>Enterprise customers</li><li>Developers</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Business Strategy</summary>
+        <h4>What is it?</h4>
+        <p>The logic for turning AI capability into defensible products, revenue, market position, and long-term company value.</p>
+        <h4>How does it work?</h4>
+        <p>Strategy connects customer pain, pricing, workflow integration, moats, regulatory barriers, distribution, and product focus.</p>
+        <h4>Why is it needed?</h4>
+        <p>AI knowledge becomes more valuable when it supports decisions about what to build, why it matters, and how it can become sustainable.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the game plan that decides what team you are on, what you are building, and how you win fairly.</p>
+        <h4>Example</h4>
+        <p>An AI supply chain tool might be positioned as a regulated-manufacturing risk product instead of a generic dashboard.</p>
+        <ul class="subnode-list">
+          <li><details><summary>8.1 Revenue Models</summary><ul><li>Subscription</li><li>API usage</li><li>Enterprise licensing</li><li>Per-scan pricing</li><li>Per-read pricing</li><li>Hardware plus software</li><li>Professional services</li><li>Implementation services</li><li>Platform ecosystem revenue</li></ul></details></li>
+          <li><details><summary>8.2 Moats</summary><ul><li>Proprietary clinical data</li><li>Domain expertise</li><li>Regulatory clearance</li><li>Clinical validation</li><li>Published evidence</li><li>Workflow integration</li><li>Brand trust</li><li>Distribution</li><li>Compute access</li><li>Talent</li><li>QMS and regulatory knowledge</li></ul></details></li>
+          <li><details><summary>8.3 Strategic Positioning Options</summary><ul><li>Vertical AI platform for ophthalmology</li><li>AI-native ophthalmic instrument company</li><li>AI workflow layer across existing devices</li><li>AI QMS platform for medical device companies</li><li>AI supply chain intelligence for regulated manufacturers</li><li>Scientific AI platform for optics and instruments</li></ul></details></li>
+          <li><details><summary>8.4 Eyegorithm Thesis</summary><ul><li>AI plus optics as a defensible technical position</li><li>AI-native medical devices, not retrofitted AI</li><li>Clinical data flywheel from instrument deployment</li><li>Regulated workflow expertise as a barrier</li><li>Long-term intelligent ophthalmic and scientific platform</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Lifecycle and Operations</summary>
+        <h4>What is it?</h4>
+        <p>The end-to-end path from idea to model, product, regulated device, market use, monitoring, and company growth.</p>
+        <h4>How does it work?</h4>
+        <p>Each lifecycle has stages, evidence needs, controls, review points, and feedback loops that shape what is safe and scalable.</p>
+        <h4>Why is it needed?</h4>
+        <p>Medical device AI is not done when a model works once. It must be validated, deployed, monitored, maintained, and supported.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is how a toy idea becomes a safe toy in a store, then gets fixed and improved after kids use it.</p>
+        <h4>Example</h4>
+        <p>A diagnostic model must move from prototype to validation, submission planning, deployment, monitoring, and post-market updates.</p>
+        <ul class="subnode-list">
+          <li><details><summary>9.1 AI Model Lifecycle</summary><ul><li>Data collection</li><li>Annotation</li><li>Training</li><li>Validation splits</li><li>Evaluation</li><li>Deployment</li><li>Monitoring</li><li>Updating</li><li>Drift detection</li><li>Post-market performance monitoring</li></ul></details></li>
+          <li><details><summary>9.2 Medical Device Lifecycle</summary><ul><li>Concept</li><li>User needs</li><li>Design inputs</li><li>Design outputs</li><li>Design verification</li><li>Design validation</li><li>Risk management</li><li>FDA 510(k) or De Novo</li><li>CE marking</li><li>Production</li><li>Post-market surveillance</li></ul></details></li>
+          <li><details><summary>9.3 Regulated AI Lifecycle</summary><ul><li>SaMD risk classification</li><li>Algorithmic transparency</li><li>Explainability</li><li>Bias evaluation</li><li>Subpopulation performance</li><li>Predetermined change control</li><li>Cybersecurity</li><li>Human factors</li><li>Clinical validation</li></ul></details></li>
+          <li><details><summary>9.4 Company Lifecycle</summary><ul><li>Research idea</li><li>Prototype</li><li>MVP</li><li>Pilot deployment</li><li>Product-market fit</li><li>Enterprise adoption</li><li>Fundraising</li><li>Strategic partnership</li><li>Scaling</li><li>Exit or acquisition</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Market and Positioning</summary>
+        <h4>What is it?</h4>
+        <p>The market map and positioning logic for future AI work, medical device business opportunities, and visible portfolio signals.</p>
+        <h4>How does it work?</h4>
+        <p>It connects market demand, job-market direction, product categories, demo ideas, and proof of capability.</p>
+        <h4>Why is it needed?</h4>
+        <p>The KB should prepare for future opportunities by making learning visible, practical, and aligned with real market needs.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is choosing which mountain to climb and packing the proof that you know how to climb it.</p>
+        <h4>Example</h4>
+        <p>An AI QMS demo can show practical readiness for both future AI roles and medical device AI business building.</p>
+        <ul class="subnode-list">
+          <li><details><summary>10.1 Market Structure</summary><ul><li>Foundation model market</li><li>AI infrastructure market</li><li>Enterprise AI market</li><li>Medical AI software market</li><li>Ophthalmic device market</li><li>Scientific instrument market</li><li>Robotics and physical AI market</li></ul></details></li>
+          <li><details><summary>10.2 Market Logic</summary><ul><li>Aging population</li><li>Physician shortage</li><li>Diagnostic workload</li><li>Regulated AI maturity</li><li>LLM and multimodal capability growth</li><li>Medical device software expansion</li><li>Need for better workflow automation</li></ul></details></li>
+          <li><details><summary>10.3 Future AI Job-Market Readiness</summary><ul><li>AI product leadership</li><li>AI strategy for regulated industries</li><li>AI agent development</li><li>Medical AI evaluation</li><li>Scientific AI systems</li><li>AI safety and evals in high-stakes contexts</li><li>Healthcare AI platform roles</li></ul></details></li>
+          <li><details><summary>10.4 Portfolio Signals</summary><ul><li>AI QMS workflow demo</li><li>AI regulatory document assistant</li><li>AI ophthalmic instrument assistant</li><li>AI supply chain risk demo</li><li>Scientific reasoning agent for optical measurement</li><li>Medical device workflow automation demo</li><li>Written AI-native medical device thesis</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>11. Knowledge Base Production Workflow</summary>
+        <h4>What is it?</h4>
+        <p>The process for building the KB using source material, OpenAI/Codex notes, Anthropic/Claude notes, comparison, and harmonization.</p>
+        <h4>How does it work?</h4>
+        <p>Source material is collected first, each agent creates its own note version, then the outputs are compared and synthesized into a final harmonized layer.</p>
+        <h4>Why is it needed?</h4>
+        <p>It makes the KB reproducible and shows how different AI systems can be used together to create stronger knowledge work.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is like two students reading the same book, writing their own notes, then making one better study guide together.</p>
+        <h4>Example</h4>
+        <p>Codex and Claude can each create notes from the same source, then the harmonized note keeps the strongest version.</p>
+        <ul class="subnode-list">
+          <li><details><summary>11.1 Source Layer</summary><ul><li>Keep original material in Source/.</li><li>Do not mix raw source files with authored notes.</li><li>Preserve source names and context.</li></ul></details></li>
+          <li><details><summary>11.2 Agent Note Layer</summary><ul><li>Build OpenAI/Codex notes in Notes-OpenAI/.</li><li>Build Anthropic/Claude notes in Notes-Anthropic/.</li><li>Use comparable structure across both outputs.</li></ul></details></li>
+          <li><details><summary>11.3 Harmonized Layer</summary><ul><li>Compare both agent outputs.</li><li>Resolve disagreements through source review.</li><li>Keep the strongest final notes in Notes-Harmonized/.</li><li>Preserve useful comparison logic when useful.</li></ul></details></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>12. Final Integration</summary>
+        <h4>What is it?</h4>
+        <p>The final synthesis of the KB into one operating identity: AI-native medical and scientific systems.</p>
+        <h4>How does it work?</h4>
+        <p>It connects the technical, domain, regulatory, business, and workflow layers into one coherent direction for learning and building.</p>
+        <h4>Why is it needed?</h4>
+        <p>It keeps the KB from becoming fragmented and makes the final message clear to reviewers, collaborators, and future users.</p>
+        <h4>Metaphor version to explain to kids</h4>
+        <p>It is the finished puzzle picture after all the separate pieces have been put together.</p>
+        <h4>Example</h4>
+        <p>The final KB should make it clear how AI, optics, QMS, supply chain, regulation, and business strategy fit into one future direction.</p>
+        <ul class="subnode-list">
+          <li><details><summary>Final identity</summary><ul><li>AI-native medical and scientific systems</li><li>Optics and medical devices as differentiators</li><li>Regulated workflow and business execution as operating context</li></ul></details></li>
+        </ul>
+      </details>
+
+    </section>
+  </body>
+</html>
